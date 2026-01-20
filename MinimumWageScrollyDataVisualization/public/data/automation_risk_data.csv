@@ -1,0 +1,13 @@
+occupation,automation_risk,mean_hourly_wage,national_employment,low_wage_flag
+Cashiers,0.97,11.5,3500000,1
+Tellers,0.98,14.5,500000,1
+Telemarketers,0.99,13.2,200000,1
+Chief Executives,0.015,95.0,200000,0
+General and Operations Managers,0.16,52.0,2500000,0
+Computer and Information Systems Managers,0.035,75.0,400000,0
+Fast Food and Counter Workers,0.92,11.8,2800000,1
+Janitors and Cleaners,0.68,13.5,2400000,1
+Retail Salespersons,0.76,14.2,4200000,1
+Waiters and Waitresses,0.73,12.5,2500000,1
+Software Developers,0.04,55.0,1500000,0
+Registered Nurses,0.09,38.0,3000000,0

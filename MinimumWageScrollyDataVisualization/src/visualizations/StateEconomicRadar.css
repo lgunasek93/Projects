@@ -1,0 +1,301 @@
+/* ============================================
+   STATE ECONOMIC RADAR VISUALIZATION
+   ============================================ */
+
+.state-economic-radar {
+  padding: var(--space-xl);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border-radius: var(--radius-lg);
+}
+
+/* Header */
+.ser-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.ser-header h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.ser-subtitle {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+}
+
+/* State Selector */
+.ser-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.ser-selector label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ser-dropdown {
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background: white;
+  cursor: pointer;
+  min-width: 180px;
+  transition: all 0.2s ease;
+}
+
+.ser-dropdown:hover {
+  border-color: #3b82f6;
+}
+
+.ser-dropdown:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Main Layout */
+.ser-main {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--space-xl);
+  align-items: center;
+  margin-bottom: var(--space-xl);
+}
+
+/* Chart Container */
+.ser-chart-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ser-chart-container svg {
+  overflow: visible;
+}
+
+.ser-axis-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Center Label */
+.ser-center-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.ser-state-name {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.ser-category {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: var(--space-xs);
+}
+
+/* Tooltip */
+.ser-tooltip {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-left: 4px solid;
+  text-align: center;
+  z-index: 10;
+  min-width: 160px;
+}
+
+.ser-tooltip-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.ser-tooltip-value {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stats Cards */
+.ser-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.ser-stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ser-stat-card:hover,
+.ser-stat-card.highlighted {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ser-stat-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.ser-stat-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ser-stat-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ser-stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Insight Box */
+.ser-insight {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+  border-radius: var(--radius-md);
+  border-left: 4px solid #3b82f6;
+  margin-bottom: var(--space-lg);
+}
+
+.ser-insight-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.ser-insight-content {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.ser-insight-content strong {
+  color: var(--color-text-primary);
+}
+
+/* Legend */
+.ser-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.ser-legend-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.ser-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.ser-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .ser-main {
+    grid-template-columns: 1fr;
+  }
+
+  .ser-chart-container {
+    order: 1;
+  }
+
+  .ser-stats {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .state-economic-radar {
+    padding: var(--space-md);
+  }
+
+  .ser-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ser-selector {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .ser-dropdown {
+    width: 100%;
+  }
+
+  .ser-legend {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .ser-insight {
+    flex-direction: column;
+  }
+}

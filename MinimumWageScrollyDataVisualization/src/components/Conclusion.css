@@ -1,0 +1,212 @@
+/* ============================================
+   CONCLUSION SECTION STYLES
+   ============================================ */
+
+.conclusion {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4xl) var(--space-xl);
+  background-color: var(--color-bg-dark);
+  overflow: hidden;
+}
+
+.conclusion-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.conclusion-gradient {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 30% 70%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 30%, rgba(220, 38, 38, 0.1) 0%, transparent 50%);
+}
+
+.conclusion-content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width-content);
+  text-align: center;
+}
+
+.conclusion-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250, 250, 250, 0.5);
+  margin-bottom: var(--space-lg);
+}
+
+.conclusion-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  color: var(--color-text-inverse);
+  margin-bottom: var(--space-xl);
+}
+
+.conclusion-divider {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+}
+
+.divider-segment {
+  width: 40px;
+  height: 3px;
+  border-radius: var(--radius-full);
+}
+
+.divider-for {
+  background-color: var(--color-for-primary);
+}
+
+.divider-against {
+  background-color: var(--color-against-primary);
+}
+
+.conclusion-text {
+  margin-bottom: var(--space-3xl);
+}
+
+.conclusion-text p {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: rgba(250, 250, 250, 0.75);
+  margin-bottom: var(--space-lg);
+}
+
+.conclusion-text strong {
+  color: var(--color-text-inverse);
+}
+
+/* Summary Cards */
+.conclusion-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-xl);
+  margin-bottom: var(--space-3xl);
+}
+
+.summary-card {
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  text-align: left;
+}
+
+.summary-for {
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+}
+
+.summary-against {
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.summary-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.summary-for h4 {
+  color: var(--color-for-secondary);
+}
+
+.summary-against h4 {
+  color: var(--color-against-secondary);
+}
+
+.summary-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.summary-card li {
+  position: relative;
+  padding-left: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  font-size: 0.95rem;
+  color: rgba(250, 250, 250, 0.7);
+}
+
+.summary-card li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.summary-for li::before {
+  background-color: var(--color-for-primary);
+}
+
+.summary-against li::before {
+  background-color: var(--color-against-primary);
+}
+
+/* CTA */
+.conclusion-cta {
+  margin-bottom: var(--space-4xl);
+}
+
+.cta-text {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: rgba(250, 250, 250, 0.9);
+  margin: 0;
+}
+
+/* Footer */
+.conclusion-footer {
+  padding-top: var(--space-2xl);
+  border-top: 1px solid rgba(250, 250, 250, 0.1);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.footer-content p {
+  font-size: 0.875rem;
+  color: rgba(250, 250, 250, 0.4);
+  margin: 0;
+}
+
+.footer-course {
+  font-weight: 600;
+  color: rgba(250, 250, 250, 0.6) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .conclusion {
+    padding: var(--space-3xl) var(--space-md);
+  }
+  
+  .conclusion-summary {
+    grid-template-columns: 1fr;
+  }
+  
+  .cta-text {
+    font-size: 1.25rem;
+  }
+}

@@ -1,0 +1,262 @@
+/* ============================================
+   BENEFIT CLIFF SCROLLY 
+   Same pattern as ScrollySection but FLIPPED:
+   - Steps on LEFT (45%)
+   - Sticky Chart on RIGHT (55%)
+   ============================================ */
+
+.bc-wrapper {
+  width: 100%;
+}
+
+.bc-header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.bc-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-against-primary, #ef4444);
+  background: rgba(239, 68, 68, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.bc-title {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #1a1a2e);
+  margin: 0 0 0.75rem 0;
+}
+
+.bc-description {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary, #4a5568);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.bc-section {
+  position: relative;
+  display: flex;
+  min-height: 300vh; /* Ensure enough scroll space - CRITICAL */
+}
+
+/* Sticky Chart Container - First in DOM, but visually on RIGHT via order */
+.bc-chart-container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100vh; /* CRITICAL - must be 100vh */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl, 2rem);
+  background: linear-gradient(135deg, var(--color-bg-card, #fff) 0%, rgba(254, 226, 226, 0.3) 100%);
+  border-right: 1px solid var(--color-border, #e5e7eb);
+  z-index: 1;
+  order: 2; /* Visually move to right */
+}
+
+/* Scrolling Steps Container - Second in DOM, but visually on LEFT via order */
+.bc-steps-container {
+  position: relative;
+  width: 45%;
+  padding: var(--space-4xl, 4rem) var(--space-xl, 2rem);
+  z-index: 2;
+  order: 1; /* Visually move to left */
+}
+
+/* Individual Step */
+.bc-step {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl, 2rem) 0;
+}
+
+.bc-step:first-child {
+  padding-top: 30vh;
+}
+
+.bc-step:last-child {
+  padding-bottom: 30vh;
+}
+
+/* Step Card */
+.bc-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--color-bg-card, #fff);
+  padding: var(--space-xl, 1.5rem) var(--space-2xl, 2rem);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-lg, 0 4px 20px rgba(0,0,0,0.1));
+  max-width: 400px;
+  opacity: 0.4;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+  border-left: 4px solid var(--color-against-primary, #ef4444);
+}
+
+.bc-step.active .bc-step-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bc-step-marker {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #999;
+  margin-top: 5px;
+  transition: all 0.3s ease;
+}
+
+.bc-step.active .bc-step-marker {
+  background: var(--color-against-primary, #ef4444);
+  border-color: var(--color-against-primary, #ef4444);
+  transform: scale(1.2);
+}
+
+.bc-step-body h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #333);
+}
+
+.bc-step-body p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary, #555);
+}
+
+.bc-chart-inner {
+  width: 100%;
+  max-width: 650px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+}
+
+.bc-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bc-income-display {
+  display: flex;
+  flex-direction: column;
+}
+
+.bc-income-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.bc-income-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #2c3e50);
+}
+
+.bc-status-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bc-badge {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.bc-badge.eligible {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.bc-badge.lost {
+  background: #fee2e2;
+  color: #991b1b;
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.bc-chart-area {
+  width: 100%;
+}
+
+.bc-chart-area svg {
+  display: block;
+  width: 100%;
+}
+
+.bc-alert {
+  margin-top: 12px;
+  padding: 12px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .bc-section {
+    flex-direction: column;
+  }
+
+  .bc-chart-container {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 50vh;
+    border-left: none;
+    border-bottom: 1px solid var(--color-border, #e5e7eb);
+    order: -1; /* Chart on top for mobile */
+  }
+
+  .bc-steps-container {
+    width: 100%;
+    padding: var(--space-2xl, 2rem) var(--space-md, 1rem);
+  }
+
+  .bc-step {
+    min-height: 60vh;
+  }
+
+  .bc-step-card {
+    max-width: 100%;
+  }
+}

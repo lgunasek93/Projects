@@ -1,0 +1,163 @@
+/* ============================================
+   DEBATE SECTION STYLES
+   ============================================ */
+
+.debate-section {
+  position: relative;
+  padding: var(--space-4xl) 0;
+  min-height: 100vh;
+}
+
+.debate-section.bg-light {
+  background-color: var(--color-bg-primary);
+}
+
+.debate-section.bg-lighter {
+  background-color: var(--color-bg-secondary);
+}
+
+/* Section Header */
+.debate-header {
+  max-width: var(--max-width-content);
+  margin: 0 auto var(--space-4xl);
+  padding: 0 var(--space-xl);
+  text-align: center;
+}
+
+.debate-header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.debate-number-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.debate-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.debate-number {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--color-for-primary) 0%, var(--color-against-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.debate-title-container {
+  max-width: 500px;
+}
+
+.debate-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-primary);
+}
+
+.debate-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+
+/* Header Decoration */
+.debate-header-decoration {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+.decoration-line {
+  width: 60px;
+  height: 3px;
+  border-radius: var(--radius-full);
+}
+
+.decoration-line-for {
+  background-color: var(--color-for-primary);
+}
+
+.decoration-line-against {
+  background-color: var(--color-against-primary);
+}
+
+/* Debate Content */
+.debate-content {
+  max-width: var(--max-width-full);
+  margin: 0 auto;
+}
+
+/* Section Divider */
+.section-divider {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4xl) 0 var(--space-2xl);
+}
+
+.divider-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-muted);
+  opacity: 0.6;
+  transition: opacity var(--transition-base);
+}
+
+.divider-content:hover {
+  opacity: 1;
+}
+
+.divider-text {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.divider-arrow {
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .debate-section {
+    padding: var(--space-3xl) 0;
+  }
+  
+  .debate-header {
+    padding: 0 var(--space-md);
+    margin-bottom: var(--space-3xl);
+  }
+  
+  .debate-number {
+    font-size: 3rem;
+  }
+}

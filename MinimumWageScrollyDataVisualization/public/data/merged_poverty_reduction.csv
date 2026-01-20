@@ -1,0 +1,8 @@
+step,event,timePeriod,year,povertyReduction,peopleLifted,peopleInPoverty,data_source,fgt0_estimate,table1_reference,table3_q1_fgt0,table3_q4_fgt0
+0,Baseline,1995,1995,0,0,100,Baseline,58.2,Demographics,11.0,5.9
+1,MW Hike,1998,1998,5,5,95,Table7-Spec2,55.3,Demographics,11.0,5.9
+2,MW Hike,1999,1999,8,8,92,Table7-Spec2,53.4,Demographics,11.0,5.9
+3,MW Hike,2000,2000,12,12,88,Table7-Spec2,49.5,Demographics,11.0,5.9
+4,MW Hike,2001,2001,15,15,85,Table7-Spec2,47.6,Demographics,11.0,5.9
+5,MW Hike,2002,2002,18,18,82,Table7-Spec2,45.7,Demographics,11.0,5.9
+6,MW Hike,2003–2005,2005,20,20,80,Table7-Spec2,39.9,Demographics,11.0,5.9
