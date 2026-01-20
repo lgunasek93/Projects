@@ -1,4 +1,4 @@
-# Abdullah-Deepak-Lahiru-Mohammed-Saakshi-Varshini
+# Minimum Wage Debate Scrollytelling Data Visualization:
 
 Instructions to run the code: 
 1. clone this repo 
